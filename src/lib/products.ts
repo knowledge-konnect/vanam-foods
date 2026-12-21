@@ -30,7 +30,7 @@ export const categoryConfig: Record<ProductCategory, CategoryConfig> = {
     // Imagery for the home "Shop by category" card. No `image` → a text-only card.
     image: { src: "/images/products/roasted-beans-pile.webp", alt: "Roasted coffee beans" },
   },
-  honey: { label: "Honey", note: "Forest honey in 250g and 500g packs." },
+  honey: { label: "Honey", note: "Forest honey in 250g, 500g and 1kg packs." },
   spices: {
     label: "Spices",
     note: "Turmeric and black pepper for everyday cooking.",
@@ -97,6 +97,7 @@ export const productCatalog: Product[] = [
     variants: [
       { id: "250g", label: "250g", price: 279, available: true },
       { id: "500g", label: "500g", price: 499, available: true },
+      { id: "1kg", label: "1kg", price: 949, available: true },
     ],
     images: [
       {
@@ -124,8 +125,9 @@ export const productCatalog: Product[] = [
     available: true,
     description: "General-purpose ground coffee.",
     variants: [
-      { id: "250g", label: "250g", price: 279, available: true },
-      { id: "500g", label: "500g", price: 499, available: true },
+      { id: "250g", label: "250g", price: 249, available: true },
+      { id: "500g", label: "500g", price: 469, available: true },
+      { id: "1kg", label: "1kg", price: 899, available: true },
     ],
     images: [
       { src: "/images/products/ground-coffee-bowl.webp", alt: "Freshly ground coffee in a bowl" },
@@ -147,7 +149,10 @@ export const productCatalog: Product[] = [
     format: "South Indian filter coffee",
     available: true,
     description: "Coffee powder intended for traditional South Indian filter coffee preparation.",
-    variants: [{ id: "250g", label: "250g", price: 199, available: true }],
+    variants: [
+      { id: "250g", label: "250g", price: 199, available: true },
+      { id: "500g", label: "500g", price: 379, available: true },
+    ],
     images: [
       {
         src: "/images/brewing/south-indian-filter.webp",
@@ -182,6 +187,7 @@ export const productCatalog: Product[] = [
     variants: [
       { id: "250g", label: "250g", price: 199, available: true },
       { id: "500g", label: "500g", price: 369, available: true },
+      { id: "1kg", label: "1kg", price: 699, available: true },
     ],
     images: [
       {
@@ -208,6 +214,7 @@ export const productCatalog: Product[] = [
     variants: [
       { id: "100g", label: "100g", price: 59, available: true },
       { id: "200g", label: "200g", price: 109, available: true },
+      { id: "500g", label: "500g", price: 249, available: true },
     ],
     images: [
       {
@@ -229,8 +236,12 @@ export const productCatalog: Product[] = [
     name: "Black Pepper",
     category: "spices",
     available: true,
-    description: "Black pepper in a 100g pack.",
-    variants: [{ id: "100g", label: "100g", price: 159, available: true }],
+    description: "Black pepper in 100g, 200g and 500g packs.",
+    variants: [
+      { id: "100g", label: "100g", price: 129, available: true },
+      { id: "200g", label: "200g", price: 239, available: true },
+      { id: "500g", label: "500g", price: 549, available: true },
+    ],
     images: [
       {
         src: "/images/products/black-pepper.webp",
@@ -250,8 +261,12 @@ export const productCatalog: Product[] = [
     name: "Foxtail Millet",
     category: "millets",
     available: true,
-    description: "Foxtail millet grain in a 1kg pack.",
-    variants: [{ id: "1kg", label: "1kg", price: 169, available: true }],
+    description: "Foxtail millet grain in 500g, 1kg and 2kg packs.",
+    variants: [
+      { id: "500g", label: "500g", price: 99, available: true },
+      { id: "1kg", label: "1kg", price: 179, available: true },
+      { id: "2kg", label: "2kg", price: 339, available: true },
+    ],
     images: [
       {
         src: "/images/products/foxtail-millet.webp",

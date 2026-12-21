@@ -1120,9 +1120,9 @@ img {
 }
 .entry-body .pack-chip {
   min-height: 34px;
-  gap: 0.4rem;
-  padding: 0 0.55rem;
-  font-size: 0.78rem;
+  gap: 0.3rem;
+  padding: 0 0.4rem;
+  font-size: 0.76rem;
 }
 .product-placeholder {
   display: flex;

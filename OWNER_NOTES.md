@@ -11,16 +11,18 @@ price change also means updating that test (deliberate, to prevent accidental ed
 
 | Category | Product | Packs and provisional prices |
 |---|---|---|
-| Coffee | Araku Coffee Beans | 250g ₹279 · 500g ₹499 |
-| Coffee | Araku Ground Coffee | 250g ₹279 · 500g ₹499 |
-| Coffee | South Indian Filter Coffee | 250g ₹199 |
-| Honey | Forest Honey | 250g ₹199 · 500g ₹369 |
-| Spices | Turmeric Powder | 100g ₹59 · 200g ₹109 |
-| Spices | Black Pepper | 100g ₹159 |
-| Millets | Foxtail Millet | 1kg ₹169 |
+| Coffee | Araku Coffee Beans | 250g ₹279 · 500g ₹499 · 1kg ₹949 |
+| Coffee | Araku Ground Coffee | 250g ₹249 · 500g ₹469 · 1kg ₹899 |
+| Coffee | South Indian Filter Coffee | 250g ₹199 · 500g ₹379 |
+| Honey | Forest Honey | 250g ₹199 · 500g ₹369 · 1kg ₹699 |
+| Spices | Turmeric Powder | 100g ₹59 · 200g ₹109 · 500g ₹249 |
+| Spices | Black Pepper | 100g ₹129 · 200g ₹239 · 500g ₹549 |
+| Millets | Foxtail Millet | 500g ₹99 · 1kg ₹179 · 2kg ₹339 |
 
-Not part of the catalogue (do not reinstate without a decision): 1kg coffee packs, Cashew Nuts, and a
-"Nuts" category.
+Not part of the catalogue (do not reinstate without a decision): Cashew Nuts and a "Nuts" category.
+
+These are balanced provisional prices. Supplier costs have not been confirmed, so treat them as
+placeholders: no margin or profitability conclusion should be drawn from them.
 
 ## 2. Product imagery (illustrative images in place; real photos still recommended)
 The four products that had no photo now use the five images you supplied (uploads 92188-92192),

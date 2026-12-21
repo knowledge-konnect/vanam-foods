@@ -12,13 +12,19 @@ import {
 // The agreed initial catalogue (provisional prices). Editing prices in products.ts means
 // updating this table: that is intentional, so price changes are always a conscious act.
 const agreed: Record<string, { category: string; packs: Record<string, number> }> = {
-  "araku-coffee-beans": { category: "coffee", packs: { "250g": 279, "500g": 499 } },
-  "araku-ground-coffee": { category: "coffee", packs: { "250g": 279, "500g": 499 } },
-  "south-indian-filter-coffee": { category: "coffee", packs: { "250g": 199 } },
-  "forest-honey": { category: "honey", packs: { "250g": 199, "500g": 369 } },
-  "turmeric-powder": { category: "spices", packs: { "100g": 59, "200g": 109 } },
-  "black-pepper": { category: "spices", packs: { "100g": 159 } },
-  "foxtail-millet": { category: "millets", packs: { "1kg": 169 } },
+  "araku-coffee-beans": {
+    category: "coffee",
+    packs: { "250g": 279, "500g": 499, "1kg": 949 },
+  },
+  "araku-ground-coffee": {
+    category: "coffee",
+    packs: { "250g": 249, "500g": 469, "1kg": 899 },
+  },
+  "south-indian-filter-coffee": { category: "coffee", packs: { "250g": 199, "500g": 379 } },
+  "forest-honey": { category: "honey", packs: { "250g": 199, "500g": 369, "1kg": 699 } },
+  "turmeric-powder": { category: "spices", packs: { "100g": 59, "200g": 109, "500g": 249 } },
+  "black-pepper": { category: "spices", packs: { "100g": 129, "200g": 239, "500g": 549 } },
+  "foxtail-millet": { category: "millets", packs: { "500g": 99, "1kg": 179, "2kg": 339 } },
 };
 
 describe("catalogue", () => {
