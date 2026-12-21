@@ -1,70 +1,110 @@
-﻿import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import { ProductCard, products } from "@/components/storefront";
-const categories = [
-  ["all", "All"],
-  ["beans", "Coffee Beans"],
-  ["ground", "Ground Coffee"],
-  ["filter", "Filter Coffee"],
-] as const;
-const shopDescriptions: Record<string, string> = {
-  "araku-coffee-beans":
-    "Whole roasted coffee beans. Grind them to suit your preferred brewing method.",
-  "araku-coffee-powder": "Ready-ground coffee for convenient everyday brewing.",
-  "araku-south-indian-filter-coffee":
-    "Coffee powder intended for traditional South Indian filter coffee preparation.",
-};
-export const Route = createFileRoute("/shop")({ component: Shop });
+import { ProductEntry, ShoppingInfo, products } from "@/components/storefront";
+import {
+  categoryLabels,
+  categoryNotes,
+  productCategories,
+  type ProductCategory,
+} from "@/lib/products";
+import { pageHead } from "@/lib/site";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
+// Filters are built from the catalogue, so an empty category never gets a tab.
+const availableCategoryIds = productCategories.filter((id) =>
+  products.some((product) => product.category === id),
+);
+const categories: { id: "all" | ProductCategory; label: string }[] = [
+  { id: "all", label: "All" },
+  ...availableCategoryIds.map((id) => ({ id, label: categoryLabels[id] })),
+];
+export const Route = createFileRoute("/shop")({
+  validateSearch: (search: Record<string, unknown>): { category?: ProductCategory } => {
+    const category = search["category"];
+    return typeof category === "string" && productCategories.includes(category as ProductCategory)
+      ? { category: category as ProductCategory }
+      : {};
+  },
+  head: () =>
+    pageHead(
+      "Shop",
+      "Shop VANAM: coffee, forest honey, turmeric, black pepper and foxtail millet, with every pack size and price on one page.",
+    ),
+  component: Shop,
+});
 function Shop() {
-  const [category, setCategory] = useState("all");
-  const shown = products.filter((p) => category === "all" || p.category === category);
+  const { category: selectedCategory } = Route.useSearch();
+  // validateSearch is not guaranteed to run for statically prerendered pages, so re-check here:
+  // an unknown ?category= value falls back to "all" instead of rendering an empty/undefined state.
+  const category: "all" | ProductCategory =
+    selectedCategory && productCategories.includes(selectedCategory) ? selectedCategory : "all";
+  const items = products.filter((product) => category === "all" || product.category === category);
   return (
     <>
-      <section className="page-hero shop-hero">
-        <p className="eyebrow">THE VANAM COFFEE COLLECTION</p>
-        <h1>
-          A slower kind
-          <br />
-          <em>of everyday.</em>
-        </h1>
-        <p>Explore three coffee formats, each available in three pack sizes.</p>
+      <section className="page-head">
+        <div>
+          <p className="eyebrow">Shop</p>
+          <h1>The range.</h1>
+        </div>
+        <p>
+          All seven products in one place, with every pack size and price. Online ordering opens
+          soon; your bag is saved on this device meanwhile.
+        </p>
       </section>
-      <section className="shop-section shop-page">
-        <div className="shop-tools">
-          <div className="filter-tabs">
-            {categories.map(([key, label]) => (
-              <button
-                key={key}
-                className={category === key ? "selected" : ""}
-                onClick={() => setCategory(key)}
-              >
-                {label}
-              </button>
+      <ShoppingInfo />
+      <div className="shop-tools">
+        <nav className="filter-tabs" aria-label="Product categories">
+          {categories.map(({ id, label }) => (
+            <Link
+              key={id}
+              to="/shop"
+              search={id === "all" ? {} : { category: id }}
+              resetScroll={false} // keep the page where it is so the tabs and products stay in view
+              className={category === id ? "selected" : ""}
+              aria-current={category === id ? "page" : undefined}
+            >
+              {label}
+              <span className="filter-count">
+                {id === "all"
+                  ? products.length
+                  : products.filter((product) => product.category === id).length}
+              </span>
+            </Link>
+          ))}
+        </nav>
+      </div>
+      <div className="wrap" style={{ paddingBottom: "clamp(3rem, 7vw, 6rem)" }}>
+        <div className="shop-note">
+          <p>
+            <strong>
+              {items.length} {items.length === 1 ? "product" : "products"}
+            </strong>
+            {category !== "all" && <> · {categoryNotes[category]}</>}
+          </p>
+          {category === "coffee" && (
+            <Link className="text-link" to="/guide">
+              How to brew it: the coffee guide <ArrowRight size={15} />
+            </Link>
+          )}
+        </div>
+        {items.length > 0 && (
+          <div className="entry-grid">
+            {items.map((product) => (
+              <ProductEntry key={product.id} product={product} />
             ))}
           </div>
-        </div>
-        <div className="product-grid">
-          {shown.map((p) => (
-            <ProductCard
-              key={p.id}
-              product={
-                p.category === "filter"
-                  ? {
-                      ...p,
-                      image: "/images/products/filter-coffee-powder-filter.png",
-                      imageAlt:
-                        "Representative coffee powder beside a traditional South Indian filter; not product packaging",
-                    }
-                  : p
-              }
-              description={shopDescriptions[p.id] ?? p.description}
-              showOrigin={false}
-            />
-          ))}
-        </div>
-        <p className="sample-note">Prices shown are sample prices and can be updated when confirmed.</p>
-      </section>
+        )}
+        {items.length === 0 && (
+          <div className="empty-state">
+            <p>Our range is being prepared.</p>
+            <Link className="button button-dark" to="/shop">
+              View all products
+            </Link>
+          </div>
+        )}
+        <p className="sample-note">
+          Photographs are representative and may not show the final product or packaging. Images
+          marked “Illustrative” are not photographs of the actual product.
+        </p>
+      </div>
     </>
   );
 }
-

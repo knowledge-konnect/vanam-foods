@@ -1,37 +1,38 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
-  Outlet,
+  HeadContent,
   Link,
+  Outlet,
+  Scripts,
   createRootRouteWithContext,
   useRouter,
-  HeadContent,
-  Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 
-import appCss from "../styles.css?url";
 import { CartProvider, SiteFrame } from "@/components/storefront";
+import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
-        </div>
+    <section className="content-page not-found-page">
+      <p className="eyebrow">404 · PAGE NOT FOUND</p>
+      <h1>
+        This path wandered off<span className="title-period">.</span>
+      </h1>
+      <p className="page-lede">
+        The page you’re looking for doesn’t exist or has moved. Head back to the collection and
+        start again.
+      </p>
+      <div className="not-found-actions">
+        <Link className="button button-dark" to="/">
+          Back to home
+        </Link>
+        <Link className="button button-outline-dark" to="/shop">
+          Explore products
+        </Link>
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -40,62 +41,65 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button
-            onClick={() => {
-              router.invalidate();
-              reset();
-            }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Try again
-          </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            Go home
-          </a>
-        </div>
+    <section className="content-page not-found-page">
+      <p className="eyebrow">SOMETHING WENT WRONG</p>
+      <h1>
+        This page didn’t load<span className="title-period">.</span>
+      </h1>
+      <p className="page-lede">Please try again, or head back to the home page.</p>
+      <div className="not-found-actions">
+        <button
+          type="button"
+          className="button button-dark"
+          onClick={() => {
+            void router.invalidate();
+            reset();
+          }}
+        >
+          Try again
+        </button>
+        <a className="button button-outline-dark" href="/">
+          Go home
+        </a>
       </div>
-    </div>
+    </section>
   );
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "VANAM COFFEE CO. | Premium Coffee from Araku Valley" },
+      { title: "VANAM — ARAKU NATURALS | A considered collection from Araku Valley" },
       {
         name: "description",
-        content: "Premium Coffee from Araku Valley, Andhra Pradesh.",
+        content:
+          "Coffee and carefully selected natural products inspired by the hills of Araku, Andhra Pradesh.",
       },
-      { name: "author", content: "VANAM COFFEE CO." },
-      { property: "og:site_name", content: "VANAM COFFEE CO." },
-      { property: "og:title", content: "VANAM COFFEE CO. | Premium Coffee from Araku Valley" },
+      { name: "author", content: "VANAM" },
+      { property: "og:site_name", content: "VANAM" },
+      {
+        property: "og:title",
+        content: "VANAM — ARAKU NATURALS | A considered collection from Araku Valley",
+      },
       {
         property: "og:description",
-        content: "Premium Coffee from Araku Valley, Andhra Pradesh.",
+        content:
+          "Coffee and carefully selected natural products inspired by the hills of Araku, Andhra Pradesh.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "VANAM COFFEE CO. | Premium Coffee from Araku Valley" },
+      {
+        name: "twitter:title",
+        content: "VANAM — ARAKU NATURALS | A considered collection from Araku Valley",
+      },
       {
         name: "twitter:description",
-        content: "Premium Coffee from Araku Valley, Andhra Pradesh.",
+        content:
+          "Coffee and carefully selected natural products inspired by the hills of Araku, Andhra Pradesh.",
       },
     ],
     links: [
@@ -103,7 +107,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=DM+Sans:wght@400;500;600;700&display=swap",
       },
       {
         rel: "stylesheet",

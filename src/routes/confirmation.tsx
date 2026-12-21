@@ -1,21 +1,28 @@
+import { pageHead } from "@/lib/site";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Check } from "lucide-react";
-export const Route = createFileRoute("/confirmation")({ component: Confirmation });
+import { ArrowRight, Clock } from "lucide-react";
+
+export const Route = createFileRoute("/confirmation")({
+  head: () =>
+    pageHead("Order status", "Online ordering from VANAM is opening soon.", { noindex: true }),
+  component: Confirmation,
+});
+
 function Confirmation() {
   return (
     <section className="confirmation-page">
       <span className="confirmation-icon">
-        <Check />
+        <Clock />
       </span>
-      <p className="eyebrow">DEMO COMPLETE</p>
+      <p className="eyebrow">NO ORDER PLACED</p>
       <h1>
-        A lovely little
+        Online ordering
         <br />
-        <em>coffee moment.</em>
+        <em>opens soon.</em>
       </h1>
-      <p>This is a frontend checkout preview. No order has been placed and no payment was made.</p>
+      <p>We aren’t taking orders online yet, so nothing has been placed or charged.</p>
       <Link to="/shop" className="button button-dark">
-        Back to coffee <ArrowRight size={16} />
+        Back to the collection <ArrowRight size={16} />
       </Link>
     </section>
   );

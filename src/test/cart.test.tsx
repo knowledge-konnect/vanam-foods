@@ -1,5 +1,10 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { CartProvider, useCart } from "@/components/storefront";
+import { products } from "@/lib/products";
+
+// Prices come from the catalogue so the tests stay valid when prices are edited.
+const beans = products.find((p) => p.id === "araku-coffee-beans")!;
+const beansPrice = String(beans.variants.find((v) => v.id === "250g")!.price);
 
 function CartProbe() {
   const { count, subtotal, add, update } = useCart();
@@ -28,7 +33,7 @@ describe("sample cart", () => {
     renderCart();
     fireEvent.click(screen.getByRole("button", { name: "Add sample coffee" }));
     expect(screen.getByLabelText("item count")).toHaveTextContent("1");
-    expect(screen.getByLabelText("subtotal")).toHaveTextContent("480");
+    expect(screen.getByLabelText("subtotal")).toHaveTextContent(beansPrice);
     fireEvent.click(screen.getByRole("button", { name: "Remove sample coffee" }));
     expect(screen.getByLabelText("item count")).toHaveTextContent("0");
     expect(screen.getByLabelText("subtotal")).toHaveTextContent("0");
@@ -43,6 +48,6 @@ describe("sample cart", () => {
     view.unmount();
     renderCart();
     await waitFor(() => expect(screen.getByLabelText("item count")).toHaveTextContent("1"));
-    expect(screen.getByLabelText("subtotal")).toHaveTextContent("480");
+    expect(screen.getByLabelText("subtotal")).toHaveTextContent(beansPrice);
   });
 });

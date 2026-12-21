@@ -1,4 +1,4 @@
-# Araku Coffee
+# VANAM — ARAKU NATURALS
 
 ## Development
 
