@@ -1,24 +1,28 @@
+import { pageHead } from "@/lib/site";
 import { createFileRoute } from "@tanstack/react-router";
 import { PolicyPage } from "@/components/text-pages";
-export const Route = createFileRoute("/privacy")({ component: Privacy });
+export const Route = createFileRoute("/privacy")({
+  head: () => pageHead("Privacy policy", "How VANAM handles your information."),
+  component: Privacy,
+});
 function Privacy() {
   return (
     <PolicyPage
       title="Privacy policy"
       eyebrow="YOUR INFORMATION"
-      intro="This frontend preview does not send contact forms or checkout information to a server."
+      intro="A short, plain description of how this website handles information today. A full privacy notice will be published here before we begin taking orders."
       sections={[
         [
-          "Demo cart",
-          "Sample cart contents are stored in local browser storage so the cart can persist between pages.",
+          "Your bag",
+          "The contents of your bag are stored in your browser’s local storage so they persist between pages. They stay on your device.",
         ],
         [
-          "Forms",
-          "Contact and checkout forms are demonstrations. Their information is not transmitted or saved by this website.",
+          "Contact form",
+          "The contact form opens your own email app with your message ready to send. We don’t receive anything until you send that email.",
         ],
         [
-          "Policy updates",
-          "A complete business privacy notice will be published before any live commerce or data collection begins.",
+          "Accounts",
+          "If you create an account, your email address and password are used to sign you in.",
         ],
       ]}
     />

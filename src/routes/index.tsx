@@ -1,297 +1,308 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowDown, Plus } from "lucide-react";
-import { products, ProductCard } from "@/components/storefront";
+import { OrderRow, ShoppingInfo, products } from "@/components/storefront";
+import {
+  availableVariants,
+  categoryLabels,
+  categoryNotes,
+  formatPrice,
+  productCategories,
+  productsInCategory,
+  startingPrice,
+  type Product,
+} from "@/lib/products";
+import { brand } from "@/lib/site";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
+
+// Only categories that currently have at least one purchasable product are listed.
+const rangeGroups = productCategories
+  .map((category) => ({
+    category,
+    label: categoryLabels[category],
+    items: productsInCategory(category),
+  }))
+  .filter((group) => group.items.length > 0);
+
+const coffeeProducts = productsInCategory("coffee");
+
+// Products that carry confirmed usage guidance, for the "beyond coffee" strip.
+const usageProducts = products.filter((p) => p.category !== "coffee" && p.usage?.length);
+
+const brewMethods = [
+  { title: "South Indian filter", desc: "A metal filter, a slow drip and hot milk" },
+  { title: "French press", desc: "Full-bodied, with a little texture" },
+  { title: "Pour-over", desc: "Clean, bright and unhurried" },
+  { title: "Espresso", desc: "A concentrated little cup" },
+];
+
+const packsLine = (product: Product) =>
+  availableVariants(product)
+    .map((variant) => variant.label)
+    .join(" · ");
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "VANAM COFFEE CO. | From Araku Hills, With Love" },
+      {
+        title: `${brand.name} — ${brand.descriptor} | Natural foods inspired by the Eastern Ghats`,
+      },
       {
         name: "description",
-        content: "Premium Coffee from Araku Valley, Andhra Pradesh.",
+        content:
+          "VANAM: coffee, forest honey, turmeric, black pepper and foxtail millet from Andhra Pradesh, inspired by the Eastern Ghats.",
+      },
+      { property: "og:title", content: `${brand.name} — ${brand.descriptor}` },
+      {
+        property: "og:description",
+        content:
+          "VANAM: coffee, forest honey, turmeric, black pepper and foxtail millet from Andhra Pradesh, inspired by the Eastern Ghats.",
       },
     ],
   }),
   component: Home,
 });
+
 function Home() {
   return (
     <>
-      <section className="hero-section">
-        <img
-          className="hero-image"
-          src="/images/hero/araku-valley-road.webp"
-          alt="Misty green mountains around Araku Valley"
-          fetchPriority="high"
-          width={1792}
-          height={1008}
-        />
-        <div className="hero-copy">
-          <p className="eyebrow hero-eyebrow">A coffee with a sense of place</p>
-          <h1>
-            From Araku Hills,
-            <br />
-            <em>With Love.</em>
-          </h1>
-          <p className="hero-description">Premium Coffee from Araku Valley, Andhra Pradesh.</p>
-          <div className="hero-actions">
-            <Link className="button button-light" to="/shop">
-              Shop coffee <ArrowRight size={16} />
+      <section className="home-hero">
+        <div className="home-hero-copy">
+          <p className="eyebrow">Araku Naturals · Andhra Pradesh</p>
+          <h1>Natural foods, inspired by the Eastern Ghats.</h1>
+          <p className="home-hero-lede">
+            Coffee, forest honey, turmeric, black pepper and foxtail millet. Where each product
+            comes from is stated on its page as soon as we have confirmed it.
+          </p>
+          <div className="home-hero-actions">
+            <Link className="button button-dark" to="/shop">
+              Shop the range <ArrowRight size={16} />
             </Link>
-            <Link className="button button-outline" to="/story">
-              Explore our story
+            <Link className="button button-ghost" to="/story">
+              Our story
             </Link>
           </div>
         </div>
-        <a href="#origin" className="hero-scroll-cue">
-          A place to begin <ArrowDown size={15} />
-        </a>
-      </section>
-      <section className="intro-section" id="origin">
-        <div className="intro-content">
-          <div className="section-index">
-            01 <span>·</span> A sense of place
-          </div>
-          <div className="intro-copy">
-            <p className="eyebrow">The Araku coffee story</p>
-            <h2>
-              A little closer to
-              <br />
-              <em>where it begins.</em>
-            </h2>
-          </div>
-          <div className="intro-aside">
-            <p>
-              In the Eastern Ghats, mornings arrive softly. Discover the landscapes, people and coffee
-              traditions that make Araku Valley special.
-            </p>
-            <Link className="text-link" to="/story">
-              Explore our story <ArrowRight size={15} />
-            </Link>
-          </div>
-        </div>
-        <div className="intro-image-wrap">
+        <figure className="home-hero-visual">
           <img
-            className="origin-photo"
             src="/images/hero/araku-valley-range.webp"
-            alt="Layered green mountain ridges"
-            loading="lazy"
-            width={1800}
-            height={1200}
+            alt="Layered green hills of the Araku Valley under a soft sky"
+            fetchPriority="high"
+            width={1792}
+            height={1008}
           />
-          <div className="origin-location">
-            <strong>Araku Valley</strong>
-            <span>Andhra Pradesh, India</span>
+          <figcaption className="fig">Araku Valley, Andhra Pradesh</figcaption>
+        </figure>
+      </section>
+
+      <ShoppingInfo />
+
+      <section className="category-strip" aria-label="Shop by category">
+        <div className="wrap">
+          <div className="category-grid">
+            {rangeGroups.map((group) => {
+              const image = group.items[0]?.images[0];
+              return (
+                <Link
+                  className="category-card"
+                  key={group.category}
+                  to="/shop"
+                  search={{ category: group.category }}
+                >
+                  <span className="category-card-photo">
+                    {image && (
+                      <img src={image.src} alt="" loading="lazy" width={400} height={400} />
+                    )}
+                  </span>
+                  <span className="category-card-text">
+                    <strong>{group.label}</strong>
+                    <span className="category-card-note">{categoryNotes[group.category]}</span>
+                    <span className="category-card-count">
+                      {group.items.length} {group.items.length === 1 ? "product" : "products"}
+                    </span>
+                  </span>
+                </Link>
+              );
+            })}
           </div>
+          <p className="sample-note">
+            Category photographs are representative; images of honey, spices and millet are
+            illustrative, not photographs of the actual products.
+          </p>
         </div>
-      </section>      <section className="shop-section">
-        <div className="section-heading-row">
-          <div>
-            <p className="eyebrow">From our hills to your home</p>
-            <h2>
-              A daily ritual,
-              <br />
-              <em>rooted in Araku.</em>
+      </section>
+
+      <section className="band">
+        <div className="wrap split">
+          <div className="split-intro">
+            <p className="eyebrow">The range</p>
+            <h2 className="section-title" style={{ marginTop: "0.8rem" }}>
+              Coffee, honey, spices and millet.
             </h2>
-          </div>
-          <Link to="/shop" className="text-link">
-            Explore all coffee <ArrowRight size={15} />
-          </Link>
-        </div>
-        <div className="product-grid">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-        <p className="sample-note">
-          Sample prices shown for demonstration; update them when confirmed.
-        </p>
-      </section>
-      <section className="values-section">
-        <div className="values-heading">
-          <p className="eyebrow">A little more behind every cup</p>
-          <h2>
-            Grounded in
-            <br />
-            <em>good things.</em>
-          </h2>
-          <p>
-            Good coffee begins long before the kettle boils. It begins with place, care, and the
-            small details that make a cup your own.
-          </p>
-        </div>
-        <div className="value-grid">
-          <article>
-            <img
-              src="/images/hero/araku-valley-range.webp"
-              alt="Araku Valley mountain landscape"
-              loading="lazy"
-              width={1800}
-              height={1200}
-            />
-            <span>01 / PLACE</span>
-            <h3>Araku Valley</h3>
-            <p>A landscape with a distinctive coffee culture and traditions.</p>
-          </article>
-          <article>
-            <img
-              src="/images/why/grinding-beans.webp"
-              alt="Whole beans loaded into a hand coffee grinder"
-              loading="lazy"
-              width={1200}
-              height={800}
-            />
-            <span>02 / CHARACTER</span>
-            <h3>Distinctive by nature</h3>
-            <p>Each cup carries the warmth and character of its place of origin.</p>
-          </article>
-          <article>
-            <img
-              src="/images/products/ground-coffee-bowl.webp"
-              alt="Freshly ground coffee in a bowl"
-              loading="lazy"
-              width={1200}
-              height={1600}
-            />
-            <span>03 / YOUR RITUAL</span>
-            <h3>Beans or ground</h3>
-            <p>Choose a format that fits the way you like to make coffee.</p>
-          </article>
-          <article>
-            <img
-              src="/images/brewing/pour-over.webp"
-              alt="Coffee slowly brewed by pour-over"
-              loading="lazy"
-              width={1200}
-              height={1600}
-            />
-            <span>04 / SLOW MOMENTS</span>
-            <h3>Made for the everyday</h3>
-            <p>A thoughtful cup for the first light or a late afternoon pause.</p>
-          </article>
-        </div>
-      </section>
-      <section className="story-section">
-        <div className="story-photo">
-          <img
-            src="/images/origin/araku-cherries.webp"
-            alt="Unripe coffee cherries growing in Araku Valley"
-            loading="lazy"
-            width={1200}
-            height={1800}
-          />
-        </div>
-        <div className="story-copy">
-          <p className="eyebrow">Our story begins in Araku</p>
-          <h2>
-            A valley.
-            <br />
-            <em>A cup. A connection.</em>
-          </h2>
-          <p className="story-description">
-            A place can change the way coffee tastes. Come a little closer to the valley, its
-            landscape, and the story behind the cup.
-          </p>
-          <Link className="button button-light" to="/story">
-            Meet Araku <ArrowRight size={16} />
-          </Link>
-        </div>
-      </section>
-      <section className="guide-section">
-        <div className="guide-heading">
-          <p className="eyebrow">The way you brew</p>
-          <h2>
-            Make room for
-            <br />
-            <em>your kind of coffee.</em>
-          </h2>
-          <p className="guide-description">
-            A small guide to four familiar brewing rituals. Find the one that feels like you.
-          </p>
-          <Link to="/guide" className="text-link">
-            Explore the brew guide <ArrowRight size={15} />
-          </Link>
-        </div>
-        <div className="brew-list">
-          {[
-            ["01", "South Indian filter", "Rich, slow and deeply comforting"],
-            ["02", "French press", "Full-bodied with a little texture"],
-            ["03", "Espresso", "A concentrated, lively little cup"],
-            ["04", "Pour-over", "Clean, bright and unhurried"],
-          ].map(([n, title, desc]) => (
-            <Link to="/guide" key={n} className="brew-item">
-              <span>{n}</span>
-              <div>
-                <strong>{title}</strong>
-                <small>{desc}</small>
-              </div>
-              <ArrowRight size={16} />
+            <p>
+              {products.length} products in {rangeGroups.length} categories, each with its own page,
+              pack sizes and prices.
+            </p>
+            <Link className="text-link" to="/shop" style={{ marginTop: "1.5rem" }}>
+              Browse the shop <ArrowRight size={15} />
             </Link>
-          ))}
+          </div>
+          <div>
+            {rangeGroups.map((group) => (
+              <div className="range-group" key={group.category}>
+                <h3>{group.label}</h3>
+                {group.items.map((product) => (
+                  <Link
+                    className="range-row"
+                    key={product.id}
+                    to="/product/$slug"
+                    params={{ slug: product.id }}
+                  >
+                    <span className="range-thumb">
+                      {product.images[0] && (
+                        <img
+                          src={product.images[0].src}
+                          alt=""
+                          loading="lazy"
+                          width={192}
+                          height={192}
+                        />
+                      )}
+                    </span>
+                    <span>
+                      <span className="range-name">{product.name}</span>
+                      <span className="range-meta" style={{ display: "block" }}>
+                        {packsLine(product)}
+                      </span>
+                    </span>
+                    <span className="range-price">
+                      {availableVariants(product).length > 1 ? "from " : ""}
+                      {formatPrice(startingPrice(product))}
+                    </span>
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </section>
-      <section className="faq-section">
-        <div>
-          <p className="eyebrow">A few things you might wonder</p>
-          <h2>
-            Good to
-            <br />
-            <em>know.</em>
-          </h2>
-          <Link className="text-link" to="/contact">
-            Still curious? Get in touch <ArrowRight size={15} />
-          </Link>
-        </div>
-        <div className="faq-list">
-          {[
-            [
-              "What is the difference between coffee beans and ground coffee?",
-              "Whole beans can be ground to suit a chosen brewing method. Ground coffee is already ground; its grind size and suitability for particular methods are to be confirmed.",
-            ],
-            [
-              "What is the difference between ground coffee and South Indian filter coffee?",
-              "Ground coffee is a general-purpose ground coffee. South Indian Filter Coffee is intended for traditional South Indian filter preparation.",
-            ],
-            [
-              "Which coffee should I choose?",
-              "Choose whole beans if you want to grind for your method, general-purpose ground coffee for a ready-ground option, or South Indian Filter Coffee for traditional filter preparation.",
-            ],
-            [
-              "What pack sizes are available?",
-              "All three products are shown in 250g, 500g, and 1kg options. Prices are editable placeholders pending confirmation.",
-            ],
-            [
-              "How should I store coffee?",
-              "Keep coffee in an airtight container in a cool, dry place, away from sunlight and strong aromas.",
-            ],
-            [
-              "How can I contact you?",
-              "Use the contact page to leave a sample message. Business contact details will be added once confirmed.",
-            ],
-          ].map(([q, a]) => (
-            <details key={q}>
-              <summary>
-                {q}
-                <span>+</span>
-              </summary>
-              <p>{a}</p>
-            </details>
-          ))}
+
+      <section className="band band-forest">
+        <div className="wrap split split-feature">
+          <div className="feature-photo">
+            {coffeeProducts[0]?.images[0] && (
+              <img
+                src={coffeeProducts[0].images[0].src}
+                alt={coffeeProducts[0].images[0].alt}
+                loading="lazy"
+                width={1200}
+                height={1500}
+              />
+            )}
+            <span className="image-tag">Representative photo</span>
+          </div>
+          <div>
+            <p className="eyebrow">Coffee, first</p>
+            <h2>Three ways to take it home.</h2>
+            <div className="order-sheet" style={{ marginTop: "2rem" }}>
+              {coffeeProducts.map((product) => (
+                <OrderRow key={product.id} product={product} />
+              ))}
+            </div>
+            <Link className="text-link" to="/guide" style={{ marginTop: "1.25rem" }}>
+              Not sure how to brew it? Read the coffee guide <ArrowRight size={15} />
+            </Link>
+            <p className="sample-note" style={{ color: "var(--linen)" }}>
+              Online ordering opens soon, so your bag is saved on this device for now. Roast and
+              origin details will appear on the product pages once confirmed. Photographs are
+              representative.
+            </p>
+          </div>
         </div>
       </section>
-      <section className="final-cta">
-        <p className="eyebrow">Your next cup is waiting</p>
-        <h2>
-          Bring the taste
-          <br />
-          of the hills home.
-        </h2>
-        <Link className="button button-light" to="/shop">
-          Shop coffee <ArrowRight size={16} />
-        </Link>
-        <Plus className="cta-mark" />
+
+      <section className="band">
+        <div className="wrap home-story">
+          <figure>
+            <img
+              src="/images/origin/araku-cherries.webp"
+              alt="Unripe green coffee cherries growing on a coffee plant in Araku"
+              loading="lazy"
+              width={1400}
+              height={1050}
+            />
+            <figcaption className="photo-credit">
+              Coffee cherries, Araku. Photo: Amartyabag ·{" "}
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Unripe_Araku_Coffee.jpg"
+                target="_blank"
+                rel="noreferrer"
+              >
+                CC BY-SA 3.0
+              </a>
+            </figcaption>
+          </figure>
+          <div>
+            <p className="eyebrow">Our story</p>
+            <h2 className="section-title">A brand inspired by a place.</h2>
+            <p>
+              Araku Valley sits in the Eastern Ghats of Andhra Pradesh. VANAM is a small, curated
+              natural food brand inspired by the region: coffee first, with honey, spices and millet
+              alongside it.
+            </p>
+            <p>
+              We share what we can verify about each product, and we say plainly what we can’t yet.
+            </p>
+            <Link className="text-link" to="/story" style={{ marginTop: "1.5rem" }}>
+              Read our story <ArrowRight size={15} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="band band-linen">
+        <div className="wrap">
+          <div className="heading-row">
+            <h2 className="section-title" style={{ marginTop: 0 }}>
+              Four ways to brew it.
+            </h2>
+            <Link to="/guide" className="text-link">
+              Open the coffee guide <ArrowRight size={15} />
+            </Link>
+          </div>
+          <p className="band-sub">Four ways to brew it, with the grind that suits each.</p>
+          <div className="brew-index">
+            {brewMethods.map((method, index) => (
+              <Link to="/guide" key={method.title}>
+                <span className="fig">0{index + 1}</span>
+                <strong>{method.title}</strong>
+                <span>{method.desc}</span>
+              </Link>
+            ))}
+          </div>
+          {usageProducts.length > 0 && (
+            <>
+              <div className="heading-row" style={{ marginTop: "3.5rem" }}>
+                <h2 className="section-title" style={{ marginTop: 0 }}>
+                  Beyond the coffee.
+                </h2>
+                <Link to="/shop" className="text-link">
+                  Browse the full range <ArrowRight size={15} />
+                </Link>
+              </div>
+              <p className="band-sub">How the rest of the range is used in the kitchen.</p>
+              <div className="brew-index usage-index">
+                {usageProducts.map((product, index) => (
+                  <Link to="/product/$slug" params={{ slug: product.id }} key={product.id}>
+                    <span className="fig">0{index + 1}</span>
+                    <strong>{product.name}</strong>
+                    <span>{product.usage?.[0]}</span>
+                  </Link>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
       </section>
     </>
   );
 }
-

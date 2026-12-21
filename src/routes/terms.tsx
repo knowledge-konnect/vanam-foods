@@ -1,25 +1,26 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/site";
 import { PolicyPage } from "@/components/text-pages";
-export const Route = createFileRoute("/terms")({ component: Terms });
+import { createFileRoute } from "@tanstack/react-router";
+export const Route = createFileRoute("/terms")({
+  head: () => pageHead("Terms & conditions", "Terms for using the VANAM website."),
+  component: Terms,
+});
 function Terms() {
   return (
     <PolicyPage
       title="Terms & conditions"
       eyebrow="PLEASE READ"
-      intro="This site is a frontend demonstration for VANAM COFFEE CO."
+      intro="Our full terms are being finalised and will be published here before online ordering opens."
       sections={[
         [
-          "Sample catalog",
-          "Products, product descriptions, pack sizes, and prices are sample content and do not constitute an offer for sale.",
+          "Using this website",
+          "Product information, pack sizes and prices on this website may change. Online ordering isn’t open yet, so nothing on this site is an offer that can be accepted.",
         ],
         [
-          "No transactions",
-          "The cart and checkout are demonstrations. No order, payment, or shipment is created.",
+          "Online ordering",
+          "We can’t take orders online just yet. Order, payment and delivery terms will be published here once ordering opens.",
         ],
-        [
-          "Business terms",
-          "Final terms will be published and reviewed by the business before the storefront accepts orders.",
-        ],
+        ["Questions", "If you’d like to know more, please get in touch through the contact page."],
       ]}
     />
   );
